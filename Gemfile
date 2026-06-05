@@ -69,3 +69,4 @@ end
 
 gem "tailwindcss-rails", "~> 4.4"
 gem "httparty"
+gem "nokogiri"
