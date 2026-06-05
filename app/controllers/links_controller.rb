@@ -15,7 +15,7 @@ class LinksController < ApplicationController
     @link = Link.create(link_params)
 
     if @link.save
-      redirect_back fallback_location: root_path
+      redirect_back_or_to root_path
     else
       render :index, status: :unprocessable_entity
     end
