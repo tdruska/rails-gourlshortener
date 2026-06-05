@@ -1,6 +1,6 @@
 class LinksController < ApplicationController
   def index
-    @url = Link.new
+    @link = Link.new
   end
 
   def show
@@ -12,7 +12,13 @@ class LinksController < ApplicationController
   end
 
   def create
+    @link = Link.create(link_params)
 
+    if @link.save
+      redirect_back fallback_location: root_path
+    else
+      render :index, status: :unprocessable_entity
+    end
   end
 
   def update
@@ -21,5 +27,11 @@ class LinksController < ApplicationController
 
   def destroy
 
+  end
+
+  private
+
+  def link_params
+    params.expect(link: [ :url ])
   end
 end
