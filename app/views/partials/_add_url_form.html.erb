@@ -1,0 +1,6 @@
+<%= render partial: "partials/form_errors", locals: { record: link } %>
+
+<%= form_with model: link, class: "w-full flex place-content-center gap-4" do |f| %>
+    <%= f.text_field :url, placeholder: "https://example.com" %>
+    <%= f.submit "Save" %>
+<% end %>
