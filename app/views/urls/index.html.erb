@@ -1,3 +1,5 @@
-<main class="prose mx-auto">
+<main class="prose mx-auto md:min-w-xl">
     <h1 class="text-center">URL Shortener</h1>
+
+    <%= render partial: "partials/url_form", locals: { url: @url } %>
 </main>
