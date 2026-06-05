@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  root "urls#index"
+  root "links#index"
 
-  resource :urls
+  resource :links
 end

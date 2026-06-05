@@ -1,4 +1,4 @@
-class Url < ApplicationRecord
+class Link < ApplicationRecord
   validates :title, presence: true
   validates :description, presence: true
   validates :url, presence: true

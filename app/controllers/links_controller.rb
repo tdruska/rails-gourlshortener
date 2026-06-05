@@ -1,6 +1,6 @@
-class UrlsController < ApplicationController
+class LinksController < ApplicationController
   def index
-    @url = Url.new
+    @url = Link.new
   end
 
   def show
