@@ -1,11 +1,30 @@
 <article class="bg-white rounded-md shadow-lg">
     <% if link.processed? %>
-        <%= image_tag link.image_url, alt: link.title if link.image_url %>
-        <%= link_to link.url do %>
-            <h3><%= link.title %></h3>
+        <% if link.image_url %>
+            <%= image_tag link.image_url,
+              class: "not-prose",
+              alt: link.title
+            %>
         <% end %>
-        <div><%= link.description %></div>
-        <div><%= link.url %></div>
+        <div class="p-3">
+            <%= link_to link.url,
+              class: "w-fit flex items-center gap-1 decoration-0 border-b",
+              target: "_blank" do
+            %>
+                <h3 class="not-prose font-bold text-lg leading-0"><%= link.title %></h3>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+            <% end %>
+            <div><%= link.description %></div>
+        </div>
+
+        <div class="my-2 border-b border-gray-300"></div>
+
+        <div class="p-3 flex justify-center items-center gap-3">
+            <button class="min-w-24">Views</button>
+            <button class="min-w-24">Copy</button>
+        </div>
     <% else %>
         <div class="h-14 flex justify-center items-center text-gray-300">
             <svg aria-hidden="true" class="w-8 h-8 animate-spin" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
