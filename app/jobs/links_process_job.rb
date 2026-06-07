@@ -19,5 +19,4 @@ class LinksProcessJob < ApplicationJob
   rescue ActiveJob::DeserializationError
     Rails.logger.info "[LinkProcess] Failed to deserialize link"
   end
-
 end
