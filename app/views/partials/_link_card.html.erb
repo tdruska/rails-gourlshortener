@@ -1,5 +1,5 @@
 <article class="bg-white rounded-md shadow-lg">
-    <% if link.processed %>
+    <% if link.processed? %>
         <%= image_tag link.image_url, alt: link.title if link.image_url %>
         <%= link_to link.url do %>
             <h3><%= link.title %></h3>
