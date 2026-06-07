@@ -1,0 +1,11 @@
+<main class="prose mx-auto md:min-w-xl">
+    <h1 class="text-center">Edit link</h1>
+
+    <div class="mb-4">
+        <%= render partial: "partials/link_form", locals: { link: @link } %>
+    </div>
+
+    <div class="flex justify-center">
+      <%= link_to "Cancel", root_path %>
+    </div>
+</main>

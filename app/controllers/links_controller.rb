@@ -1,5 +1,5 @@
 class LinksController < ApplicationController
-  before_action :set_link, only: %i[ update destroy ]
+  before_action :set_link, only: %i[ edit update destroy ]
 
   def index
     @link = Link.new
@@ -7,11 +7,12 @@ class LinksController < ApplicationController
   end
 
   def show
-
   end
 
   def new
+  end
 
+  def edit
   end
 
   def create
@@ -43,7 +44,13 @@ class LinksController < ApplicationController
   end
 
   def update
+    if @link.update(link_params)
+      LinksProcessJob.perform_later @link
 
+      redirect_back_or_to root_path
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   def destroy
@@ -53,7 +60,7 @@ class LinksController < ApplicationController
   private
 
   def set_link
-    @link = params[:id]
+    @link = Link.find(params[:id])
   end
 
   def link_params
