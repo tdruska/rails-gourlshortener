@@ -2,7 +2,7 @@ development:
   periodic_link_process:
     class: LinkProcessRecurringJob
     queue: background
-    schedule: every 30 seconds
+    schedule: every 5 minutes
 
 production:
   clear_solid_queue_finished_jobs:
