@@ -7,7 +7,7 @@
 
     <div class="flex flex-col gap-4">
         <% @links.each do |link| %>
-          <%= render partial: "partials/link_card", locals: { link: @link } %>
+          <%= render partial: "partials/link_card", locals: { link: link } %>
         <% end %>
     </div>
 </main>
