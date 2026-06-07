@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_07_071821) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_07_131931) do
   create_table "links", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
@@ -20,4 +20,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_07_071821) do
     t.datetime "updated_at", null: false
     t.string "url"
   end
+
+  create_table "views", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "link_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["link_id"], name: "index_views_on_link_id"
+  end
+
+  add_foreign_key "views", "links"
 end
