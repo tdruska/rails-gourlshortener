@@ -1,7 +1,7 @@
 class LinksController < ApplicationController
   def index
     @link = Link.new
-    @links = Link.processed
+    @links = Link.all
   end
 
   def show
