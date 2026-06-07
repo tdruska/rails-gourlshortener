@@ -14,7 +14,7 @@ class LinksProcessJob < ApplicationJob
         status: :processed
       )
     else
-      link.unprocessed!
+      link.failed_processing!
     end
   rescue ActiveJob::DeserializationError
     Rails.logger.info "[LinkProcess] Failed to deserialize link"

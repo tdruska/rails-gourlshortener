@@ -14,7 +14,7 @@ class LinkProcessRecurringJob < ApplicationJob
           status: :processed
         )
       else
-        link.unprocessed!
+        link.failed_processing!
       end
     end
   end
