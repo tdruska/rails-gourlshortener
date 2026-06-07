@@ -10,9 +10,10 @@ class LinkProcessRecurringJob < ApplicationJob
         link.update(
           title: scraped[:title],
           description: scraped[:description],
-          image_url: scraped[:image_url],
-          status: :processed
+          image_url: scraped[:image_url]
         )
+
+        link.processed!
       else
         link.failed_processing!
       end
