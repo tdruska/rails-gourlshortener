@@ -1,4 +1,4 @@
-<article class="bg-white rounded-md shadow-lg">
+<article class="relative bg-white rounded-md shadow-lg">
     <% if link.processed? %>
         <% if link.image_url %>
             <%= image_tag link.image_url,
@@ -25,6 +25,13 @@
             <button class="min-w-24">Views</button>
             <button class="min-w-24">Copy</button>
         </div>
+
+        <% view_count = link.views_count %>
+        <% if view_count > 0 %>
+            <div class="absolute top-1 right-1">
+                <%= view_count > 1 ? "#{view_count} views" : "1 view" %>
+            </div>
+        <% end %>
     <% else %>
         <div class="h-14 flex justify-center items-center text-gray-300">
             <svg aria-hidden="true" class="w-8 h-8 animate-spin" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
