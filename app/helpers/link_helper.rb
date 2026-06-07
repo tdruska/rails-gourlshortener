@@ -3,13 +3,9 @@ module LinkHelper
 
   def scrape_link(link)
     resp = HTTParty.get(link.url)
-    unless resp.code == :ok
-      Rails.logger.error "[LinkProcess] Failed to fetch linked page: #{link.url}"
-      return {
-        title: "",
-        description: "",
-        image_url: ""
-      }
+    unless resp.success?
+      Rails.logger.error "Failed to fetch linked page: #{link.url}"
+      return nil
     end
 
     doc = Nokogiri::HTML5(resp.body)
