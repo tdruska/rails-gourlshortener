@@ -2,11 +2,11 @@
     <h1 class="text-center">URL Shortener</h1>
 
     <div class="mb-4">
-        <%= render partial: "partials/add_url_form", locals: { link: @link } %>
+        <%= render partial: "partials/add_link_form", locals: { link: @link } %>
     </div>
 
     <div class="flex flex-col gap-4">
-        <%= @links.each do |link| %>
+        <% @links.each do |link| %>
           <div><%= link.title %></div>
           <div><%= link.description %></div>
           <div><%= link.image_url %></div>
