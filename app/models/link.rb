@@ -1,6 +1,4 @@
 class Link < ApplicationRecord
   validates :url, presence: true
-
-  scope :processed, -> { where processed: true }
-  scope :unprocessed, -> { where processed: false }
+  validates_uniqueness_of :url
 end
