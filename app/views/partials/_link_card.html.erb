@@ -33,7 +33,9 @@
             <% end %>
 
             <div class="flex justify-center items-center gap-3">
-                <button class="min-w-24">Views</button>
+                <%= link_to link_views_path(link) do %>
+                    <button class="min-w-24">Views</button>
+                <% end %>
                 <button class="stim-copy min-w-24"
                     data-link-url="<%= link_view_url(link.key) %>"
                     data-animation="animate-bounce"

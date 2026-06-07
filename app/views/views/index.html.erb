@@ -1,0 +1,19 @@
+<main class="prose mx-auto md:min-w-xl">
+    <h1 class="text-center">Link Views</h1>
+
+    <div class="p-3 bg-white rounded-md shadow-lg">
+        <% unless @views.empty? %>
+            <pre><code>
+                <%= line_chart @views_chart_data %>
+            </code></pre>
+        <% else %>
+            <div class="h-40 flex justify-center items-center font-bold text-gray-400">
+                No views exist for this link yet.
+            </div>
+        <% end %>
+    </div>
+
+    <div class="mt-8 flex justify-center">
+      <%= link_to "Go Back", root_path %>
+    </div>
+</main>
