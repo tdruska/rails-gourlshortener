@@ -11,7 +11,7 @@ class LinkProcessRecurringJob < ApplicationJob
           title: scraped[:title],
           description: scraped[:description],
           image_url: scraped[:image_url],
-          status: "processed"
+          status: :processed
         )
       else
         link.unprocessed!
