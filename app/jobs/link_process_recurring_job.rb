@@ -6,7 +6,16 @@ class LinkProcessRecurringJob < ApplicationJob
       link.processing!
 
       scraped = LinkHelper.scrape_link(link)
-      link.update(scraped.merge({ status: "processed" }))
+      if scraped
+        link.update(
+          title: scraped[:title],
+          description: scraped[:description],
+          image_url: scraped[:image_url],
+          status: "processed"
+        )
+      else
+        link.unprocessed!
+      end
     end
   end
 end
