@@ -1,7 +1,5 @@
 module LinkHelper
-  extend self
-
-  def scrape_link(link)
+  def self.scrape_link(link)
     resp = HTTParty.get(link.url)
     unless resp.success?
       Rails.logger.error "Failed to fetch linked page: #{link.url}"

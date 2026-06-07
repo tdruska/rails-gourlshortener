@@ -1,4 +1,6 @@
 class LinksController < ApplicationController
+  before_action :set_link, only: %i[ update destroy ]
+
   def index
     @link = Link.new
     @links = Link.all
@@ -24,6 +26,22 @@ class LinksController < ApplicationController
     end
   end
 
+  def view
+    @link = Link.keyed(params[:key]).first
+    unless @link
+      redirect_back_or_to root_path
+      return
+    end
+
+    view = @link.views.build
+
+    if view.save
+      redirect_to @link.url, allow_other_host: true
+    else
+      redirect_back_or_to root_path
+    end
+  end
+
   def update
 
   end
@@ -33,6 +51,10 @@ class LinksController < ApplicationController
   end
 
   private
+
+  def set_link
+    @link = params[:id]
+  end
 
   def link_params
     params.expect(link: [ :url ])

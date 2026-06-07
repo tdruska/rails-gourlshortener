@@ -3,7 +3,6 @@ Rails.application.routes.draw do
 
   mount MissionControl::Jobs::Engine, at: "/jobs"
 
-  resources :links do
-    resource :views, only: [ :create ]
-  end
+  resources :links
+  get "v/:key", to: "links#view", as: "link_view"
 end

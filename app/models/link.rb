@@ -10,4 +10,10 @@ class Link < ApplicationRecord
   validates_uniqueness_of :url
 
   has_many :views
+
+  scope :keyed, ->(base62_key) { where "id = ?", Base62.decode(base62_key) }
+
+  def key
+    Base62.encode(id)
+  end
 end

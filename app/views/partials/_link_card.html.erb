@@ -7,7 +7,7 @@
             %>
         <% end %>
         <div class="p-3">
-            <%= link_to link.url,
+            <%= link_to link_view_path(link.key),
               class: "w-fit flex items-center gap-1 decoration-0 border-b",
               target: "_blank" do
             %>
