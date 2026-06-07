@@ -54,7 +54,8 @@ class LinksController < ApplicationController
   end
 
   def destroy
-
+    @link.destroy
+    redirect_back_or_to root_path
   end
 
   private

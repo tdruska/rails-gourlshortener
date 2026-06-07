@@ -9,8 +9,8 @@
 - [x] User should be able to copy the shortened URL to the clipboard
 - [x] Total number of views should be saved to the URL record
 - [ ] User should be able to view a graph of the views over the past 2 weeks
-- [ ] User should be able to edit and delete an URL
+- [x] User should be able to edit and delete an URL
 - [x] Retrieve the title, description and opengraph image for the HTML document on the URL
   - [x] This should run as a background job
-  - [ ] If URL is edited, we should re-run the job
+  - [x] If URL is edited, we should re-run the job
 - [ ] Paginate list of shortened URLs
