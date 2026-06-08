@@ -3,9 +3,7 @@
 
     <div class="p-3 bg-white rounded-md shadow-lg">
         <% unless @views.empty? %>
-            <pre><code>
-                <%= line_chart @views_chart_data %>
-            </code></pre>
+            <%= line_chart @views_chart_data %>
         <% else %>
             <div class="h-40 flex justify-center items-center font-bold text-gray-400">
                 No views exist for this link yet.
