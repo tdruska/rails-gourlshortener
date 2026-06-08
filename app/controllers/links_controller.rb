@@ -2,7 +2,6 @@ class LinksController < ApplicationController
   before_action :set_link, only: %i[ edit update destroy ]
 
   def index
-    @link = Link.new
     @links = Link.all
   end
 
