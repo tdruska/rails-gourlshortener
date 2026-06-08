@@ -10,4 +10,8 @@
           <%= render partial: "partials/link_card", locals: { link: link } %>
         <% end %>
     </div>
+
+    <div class="not-prose mt-4 mb-16 flex justify-center items-center">
+      <%== @pagy.series_nav if @pagy.last > 0 %>
+    </div>
 </main>

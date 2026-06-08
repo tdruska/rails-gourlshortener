@@ -30,3 +30,25 @@
         @apply disabled:cursor-not-allowed disabled:opacity-50;
     }
 }
+
+@layer components {
+    .series-nav {
+        @apply flex items-center justify-center space-x-1 py-4;
+    }
+
+    .series-nav a {
+        @apply inline-flex h-9 min-w-9 items-center justify-center rounded border border-zinc-200 bg-white px-3 text-sm font-medium text-zinc-700 transition-colors duration-150 ease-in-out select-none;
+    }
+
+    .series-nav a[href]:hover {
+        @apply border-zinc-300 bg-zinc-50 text-zinc-900 cursor-pointer;
+    }
+
+    .series-nav a[aria-current="page"] {
+        @apply border-zinc-900 bg-zinc-900 text-white font-semibold pointer-events-none;
+    }
+
+    .series-nav a[aria-disabled="true"]:not([aria-current="page"]) {
+        @apply border-zinc-100 bg-zinc-50/50 text-zinc-300 cursor-not-allowed pointer-events-none;
+    }
+}

@@ -2,7 +2,7 @@ class LinksController < ApplicationController
   before_action :set_link, only: %i[ edit update destroy ]
 
   def index
-    @links = Link.all
+    @pagy, @links = pagy(:countish, Link.all, limit: 5)
   end
 
   def show
