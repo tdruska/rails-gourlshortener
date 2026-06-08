@@ -1,3 +1,5 @@
+<% view_count = link.views_count %>
+
 <article class="relative bg-white rounded-md shadow-lg"
     data-controller="link-card"
 >
@@ -33,8 +35,12 @@
             <% end %>
 
             <div class="flex justify-center items-center gap-3">
-                <%= link_to link_views_path(link) do %>
-                    <button class="min-w-24">Views</button>
+                <% if view_count > 0 %>
+                    <%= link_to link_views_path(link) do %>
+                        <button class="min-w-24">Views</button>
+                    <% end %>
+                <% else %>
+                    <button class="min-w-24" disabled>Views</button>
                 <% end %>
                 <button class="stim-copy min-w-24"
                     data-link-url="<%= link_view_url(link.key) %>"
@@ -49,10 +55,8 @@
             <% end %>
         </div>
 
-
-        <% view_count = link.views_count %>
         <% if view_count > 0 %>
-            <div class="absolute top-1 right-1">
+            <div class="absolute px-3 py-3 top-2 right-2 leading-0 text-sm font-black rounded-3xl text-white bg-gray-600">
                 <%= view_count > 1 ? "#{view_count} views" : "1 view" %>
             </div>
         <% end %>
